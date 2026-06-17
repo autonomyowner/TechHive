@@ -51,14 +51,6 @@ export function LandingPage() {
     { icon: LineChart, key: "three" },
   ] as const;
 
-  // Live-looking preview chips for the hero card.
-  const preview = [
-    { icon: Thermometer, label: t("overview.metrics.temp"), value: "35°C" },
-    { icon: Droplets, label: t("overview.metrics.humidity"), value: "61%" },
-    { icon: Weight, label: t("overview.metrics.weight"), value: `46 ${t("common.kg")}` },
-    { icon: Activity, label: t("overview.metrics.activity"), value: "76 dB" },
-  ];
-
   return (
     <div className="relative min-h-screen">
       <Background />
@@ -137,40 +129,51 @@ export function LandingPage() {
           <p className="mt-5 text-sm text-slate-500">{t("landing.trust")}</p>
         </div>
 
-        {/* Hero preview card */}
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="absolute -inset-6 rounded-[2rem] bg-amber-400/10 blur-2xl" />
-          <div className="relative rounded-3xl border border-white/10 bg-slate-900/70 p-6 backdrop-blur-xl">
-            <div className="mb-5 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" />
-                <span className="font-semibold text-white">{t("landing.previewTitle")}</span>
-              </div>
-              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
-                {t("status.excellent")}
-              </span>
+        {/* Hero visual — framed photo with floating live stat cards */}
+        <div className="relative mx-auto mt-6 w-full max-w-md lg:mt-0">
+          <div className="absolute -inset-10 rounded-full bg-amber-400/15 blur-3xl" />
+
+          <div className="relative aspect-[4/5] rotate-2 overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
+            <img
+              src={showcaseImg}
+              alt={t("landing.showcaseAlt")}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-slate-950/30" />
+            <div className="absolute start-4 top-4 flex items-center gap-2 rounded-full bg-slate-950/70 px-3 py-1.5 backdrop-blur">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span className="text-xs font-semibold text-white">{t("landing.previewTitle")}</span>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {preview.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <div key={p.label} className="rounded-2xl bg-slate-950/50 p-4">
-                    <div className="mb-1 flex items-center gap-1.5 text-slate-400">
-                      <Icon className="h-4 w-4" strokeWidth={1.75} />
-                      <span className="text-xs">{p.label}</span>
-                    </div>
-                    <p className="text-2xl font-bold text-white">{p.value}</p>
-                  </div>
-                );
-              })}
+          </div>
+
+          {/* Floating: temperature + status */}
+          <div
+            className="absolute -end-3 top-10 w-40 rounded-2xl border border-white/10 bg-slate-900/85 p-4 shadow-xl backdrop-blur-xl"
+            style={{ animation: "floaty 5s ease-in-out infinite" }}
+          >
+            <div className="mb-1 flex items-center gap-1.5 text-slate-400">
+              <Thermometer className="h-4 w-4" strokeWidth={1.75} />
+              <span className="text-xs">{t("overview.metrics.temp")}</span>
             </div>
-            <div className="mt-4 flex items-end gap-1.5 rounded-2xl bg-slate-950/50 p-4">
-              {[40, 62, 50, 78, 66, 88, 72, 95, 80].map((h, i) => (
-                <span
-                  key={i}
-                  className="flex-1 rounded-t bg-amber-400/70"
-                  style={{ height: `${h * 0.5}px` }}
-                />
+            <p className="text-2xl font-bold text-white">35°C</p>
+            <span className="mt-2 inline-block rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+              {t("status.excellent")}
+            </span>
+          </div>
+
+          {/* Floating: health + sparkline */}
+          <div
+            className="absolute -start-4 bottom-10 w-44 rounded-2xl border border-white/10 bg-slate-900/85 p-4 shadow-xl backdrop-blur-xl"
+            style={{ animation: "floaty 6s ease-in-out infinite", animationDelay: "0.8s" }}
+          >
+            <div className="mb-1 flex items-center gap-1.5 text-slate-400">
+              <Activity className="h-4 w-4" strokeWidth={1.75} />
+              <span className="text-xs">{t("overview.metrics.activity")}</span>
+            </div>
+            <p className="text-2xl font-bold text-white">95%</p>
+            <div className="mt-2 flex h-8 items-end gap-1">
+              {[45, 62, 50, 78, 66, 88, 72, 95].map((h, i) => (
+                <span key={i} className="flex-1 rounded-t bg-amber-400/70" style={{ height: `${h}%` }} />
               ))}
             </div>
           </div>
@@ -196,8 +199,8 @@ export function LandingPage() {
           <div className="relative">
             <div className="absolute -inset-4 rounded-[2rem] bg-amber-400/10 blur-2xl" />
             <img
-              src={showcaseImg}
-              alt={t("landing.showcaseAlt")}
+              src={heroImg}
+              alt={t("landing.heroAlt")}
               className="relative aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover shadow-2xl"
             />
           </div>
@@ -345,6 +348,13 @@ export function LandingPage() {
           <p className="text-sm text-slate-500">© TechHive</p>
         </div>
       </footer>
+
+      <style>{`
+        @keyframes floaty {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+      `}</style>
     </div>
   );
 }
