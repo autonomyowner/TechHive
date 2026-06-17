@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# env
+.env.local
+.env*.local
+
+# vercel
+.vercel
+
+# editor / os
+.DS_Store
+*.log
+.idea
+.vscode
