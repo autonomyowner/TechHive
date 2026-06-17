@@ -64,6 +64,11 @@ export const en = {
       two: { title: "Connect your hives", desc: "Demo hives are added automatically so you start instantly — or add your own." },
       three: { title: "Monitor live", desc: "Track temperature, humidity, weight and activity with smart alerts." },
     },
+    showcaseTitle: "From the apiary to your screen",
+    showcaseDesc:
+      "While you tend your hives in the field, TechHive watches them around the clock and pushes live readings and alerts to you wherever you are.",
+    showcaseAlt: "Beekeeper inspecting a honey frame",
+    heroAlt: "Beekeepers working at the apiary",
     finalTitle: "Start your free trial now",
     finalDesc: "Join beekeepers protecting their colonies with TechHive's smart technology.",
     footerTagline: "Smart IoT monitoring for beehives.",

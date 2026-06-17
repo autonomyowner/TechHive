@@ -20,6 +20,8 @@ import { Background } from "../components/ui-kit/Background";
 import { setLanguage } from "../../i18n";
 import { useLang } from "../../shared/useLang";
 import logo from "../../imports/pixelcut-export-removebg-preview.png";
+import heroImg from "../../imports/n7l2.webp";
+import showcaseImg from "../../imports/n7l1.webp";
 
 const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
@@ -94,8 +96,18 @@ export function LandingPage() {
         </div>
       </header>
 
+      {/* Hero background photo */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[760px] overflow-hidden">
+        <img
+          src={heroImg}
+          alt={t("landing.heroAlt")}
+          className="h-full w-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/85 to-slate-950" />
+      </div>
+
       {/* Hero */}
-      <section className="container mx-auto grid items-center gap-12 px-6 pt-36 pb-20 lg:grid-cols-2">
+      <section className="container relative mx-auto grid items-center gap-12 px-6 pt-36 pb-20 lg:grid-cols-2">
         <div className="text-center lg:text-start">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-sm font-semibold text-amber-300">
             <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
@@ -175,6 +187,40 @@ export function LandingPage() {
               <p className="mt-1 text-sm text-slate-400">{t(`landing.stats.${key}`)}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Showcase */}
+      <section className="container mx-auto px-6 py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-[2rem] bg-amber-400/10 blur-2xl" />
+            <img
+              src={showcaseImg}
+              alt={t("landing.showcaseAlt")}
+              className="relative aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover shadow-2xl"
+            />
+          </div>
+          <div className="text-center lg:text-start">
+            <h2 className="text-3xl font-bold text-white sm:text-4xl">
+              {t("landing.showcaseTitle")}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-400">
+              {t("landing.showcaseDesc")}
+            </p>
+            <ul className="mt-6 space-y-3">
+              {(["temp", "sound", "alerts"] as const).map((k) => (
+                <li key={k} className="flex items-center gap-3 lg:justify-start">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-300">
+                    ✓
+                  </span>
+                  <span className="text-slate-300">
+                    {t(`landing.features.${k}.title`)} — {t(`landing.features.${k}.desc`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
